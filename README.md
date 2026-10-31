@@ -4,7 +4,7 @@ Workshop handouts and setup instructions. One folder per workshop.
 
 | Workshop | Stack | Setup |
 | --- | --- | --- |
-| Vibecoding Games | OpenCode + Phaser 4 | [Setup](workshops/vibecode-games/SETUP.md) |
+| Vibecoding Games (1 hr) | OpenCode + vanilla HTML canvas | [Setup](workshops/vibecode-games/SETUP.md) |
 
 More coming — this repo is reused for each session.
 
