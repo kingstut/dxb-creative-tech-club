@@ -1,18 +1,19 @@
-# Vibecoding Games with OpenCode
+# DXB Creative Tech Club
 
-Setup handout for a workshop on building browser games with [OpenCode](https://opencode.ai) + [Phaser 4](https://phaser.io).
+Workshop handouts and setup instructions. One folder per workshop.
 
-**Start here:** [SETUP.md](./SETUP.md)
+| Workshop | Stack | Setup |
+| --- | --- | --- |
+| Vibecoding Games | OpenCode + Phaser 4 | [Setup](workshops/vibecode-games/SETUP.md) |
 
-The whole setup is two installs — Node and OpenCode — plus one prompt. The agent scaffolds the game project itself.
+More coming — this repo is reused for each session.
 
-## What participants end up with
+## Adding a workshop
 
-- OpenCode connected to a model
-- A Phaser 4.2.1 + Vite + TypeScript project their agent created
-- Phaser's 28 official agent-skill files installed, so the model writes v4 APIs instead of 2023-era Phaser 3
-- An `AGENTS.md` that keeps the agent's output playable
+```sh
+mkdir workshops/<slug>
+# add SETUP.md, then add a row to the table above
+```
 
-## Requirements
-
-Node 20.19+ (22 LTS recommended), git, a terminal, and a model provider — or any `free` model from `/models`.
+Keep each `SETUP.md` self-contained: prerequisites, the install commands, one verification
+step, and a fallback for anyone whose machine fights back.
