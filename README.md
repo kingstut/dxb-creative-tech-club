@@ -8,6 +8,10 @@ Workshop handouts and setup instructions. One folder per workshop.
 
 More coming — this repo is reused for each session.
 
+## Reading
+
+- [Open Language Models](https://natolambert.com/slides/2026/harvard/lecture#62) — Nathan Lambert, guest lecture, CS 2881R AI Safety at Harvard (Oct 2026)
+
 ## Adding a workshop
 
 ```sh
