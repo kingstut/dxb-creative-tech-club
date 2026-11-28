@@ -1,5 +1,7 @@
 # DXB Creative Tech Club
 
+Website: https://kingstut.github.io/dxb-creative-tech-club/ (source: `index.html`)
+
 Workshop handouts and setup instructions. One folder per workshop.
 
 | Workshop | Stack | Setup |

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dxb creative tech club</title>
+<meta name="description" content="a small club in dubai. every two weeks we pick one idea in technology, look at where it came from, then build something together. no pitches, no networking.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f26b8a'/><rect x='0' y='0' width='8' height='8' fill='%23d9d4cc'/><rect x='8' y='8' width='8' height='8' fill='%23d9d4cc'/><rect x='.5' y='.5' width='15' height='15' fill='none' stroke='%23111'/></svg>">
+<style>
+  :root {
+    --paper: #f3efe4;
+    --ink: #141414;
+    --muted: #5f5a52;
+    --tile: #cfe3ec;
+    --check-a: #f26b8a;
+    --check-b: #e4dfd6;
+    --pink: #f26b8a;
+    --yellow: #f5d33b;
+    --lilac: #b69cf0;
+    --mint: #6fcf97;
+    --blue: #5b8def;
+    --panel: #fffdf7;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #151412;
+      --ink: #efe9dc;
+      --muted: #a39d92;
+      --tile: #22303a;
+      --check-a: #b8475f;
+      --check-b: #2a2724;
+      --panel: #1d1b18;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--paper);
+    /* pale tile grid */
+    background-image:
+      linear-gradient(var(--tile) 1px, transparent 1px),
+      linear-gradient(90deg, var(--tile) 1px, transparent 1px);
+    background-size: 44px 30px;
+    font: 16px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    padding: 0 16px;
+  }
+
+  /* tilted pink checkerboard band */
+  .band {
+    height: 120px;
+    margin: 0 -16px;
+    background: repeating-conic-gradient(var(--check-a) 0 25%, var(--check-b) 0 50%) 0 0 / 36px 36px;
+    border-bottom: 3px solid var(--ink);
+    transform: skewY(-3deg);
+    transform-origin: top left;
+  }
+
+  main { max-width: 660px; margin: -48px auto 0; padding-block: 0 96px; position: relative; }
+
+  .panel {
+    background: var(--panel);
+    border: 2.5px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 22px 24px;
+    margin-bottom: 36px;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    line-height: 1.05;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+  h1 .tube { display: inline-block; padding: 0 .18em; border: 2.5px solid var(--ink); border-radius: 999px; margin: .08em 0; }
+  h1 .t1 { background: var(--yellow); color: #141414; }
+  h1 .t2 { background: var(--lilac); color: #141414; }
+  h1 .t3 { background: var(--mint); color: #141414; }
+  .lede { font-size: 1.05rem; margin: 0; }
+
+  h2 {
+    display: inline-block;
+    font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+    margin: 0 0 14px; padding: 2px 10px;
+    border: 2px solid var(--ink); border-radius: 999px;
+    color: #141414;
+  }
+  .c-pink { background: var(--pink); }
+  .c-yellow { background: var(--yellow); }
+  .c-lilac { background: var(--lilac); }
+  .c-mint { background: var(--mint); }
+  .c-blue { background: var(--blue); }
+
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+  a { color: inherit; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { background: var(--yellow); color: #141414; }
+  a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  .next .title { font-size: 1.3rem; font-weight: 700; }
+  .next .when { color: var(--muted); margin-bottom: 12px; }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+  .rules li { padding-left: 1.5em; position: relative; margin-bottom: 8px; }
+  .rules li::before {
+    content: ""; position: absolute; left: 0; top: .45em;
+    width: .8em; height: .8em; border: 2px solid var(--ink); border-radius: 50%;
+  }
+  .rules li:nth-child(1)::before { background: var(--pink); }
+  .rules li:nth-child(2)::before { background: var(--yellow); }
+  .rules li:nth-child(3)::before { background: var(--mint); }
+  .rules li:nth-child(4)::before { background: var(--lilac); }
+
+  .log li { display: flex; gap: 16px; padding: 10px 0; border-top: 2px dashed var(--muted); }
+  .log li:first-child { border-top: 0; padding-top: 0; }
+  .log time { color: var(--muted); flex: 0 0 7.5em; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; color: #141414; }
+  .tags span:nth-child(5n+1) { background: var(--pink); }
+  .tags span:nth-child(5n+2) { background: var(--yellow); }
+  .tags span:nth-child(5n+3) { background: var(--lilac); }
+  .tags span:nth-child(5n+4) { background: var(--mint); }
+  .tags span:nth-child(5n+5) { background: var(--blue); }
+
+  .btn {
+    display: inline-block; margin: 6px 10px 4px 0; padding: 9px 16px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    background: var(--yellow); color: #141414; text-decoration: none; font-weight: 600;
+  }
+  .btn.alt { background: var(--panel); color: var(--ink); }
+  .btn:hover { background: var(--pink); color: #141414; transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 480px) {
+    .band { height: 90px; }
+    main { margin-top: -36px; }
+    .panel { padding: 18px; box-shadow: 4px 4px 0 var(--ink); }
+    .log li { flex-direction: column; gap: 0; }
+    .log time { flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<main>
+
+  <section class="panel">
+    <h1><span class="tube t1">dxb</span> <span class="tube t2">creative</span> <span class="tube t3">tech</span> club</h1>
+    <p class="lede">a small club in dubai. every two weeks we pick one idea in technology, look at where it came from, then build something with it together.</p>
+  </section>
+
+  <section class="panel next">
+    <h2 class="c-pink">next session</h2>
+    <div class="title">tools for thought</div>
+    <div class="when">sun 6 dec · 1pm · mövenpick JLT</div>
+    <p>from the memex to hypertext to AI: a short history of tools that help us think, then we brainstorm and build our own. bring a laptop.</p>
+    <p><a class="btn" href="https://www.meetup.com/dxb-creative-tech-club/">rsvp →</a></p>
+  </section>
+
+  <section class="panel">
+    <h2 class="c-yellow">how it works</h2>
+    <ul class="rules">
+      <li>one topic per session. a short intro, then hands-on.</li>
+      <li>no pitches, no business cards, no networking. just curious people making things.</li>
+      <li>free. all levels welcome. bring a laptop.</li>
+      <li>new? just come. most of us started as a friend of a friend.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2 class="c-lilac">past sessions</h2>
+    <ul class="log">
+      <li><time>workshop</time><span><a href="https://github.com/kingstut/dxb-creative-tech-club/blob/main/workshops/vibecode-games/SETUP.md">vibecoding games</a>: build a game in one html file in an hour</span></li>
+      <li><time datetime="2024-11-21">21 nov 2024</time><span>how to make a digital twin</span></li>
+      <li><time datetime="2024-10-31">31 oct 2024</time><span>open source agents &amp; video games</span></li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2 class="c-mint">things we get into</h2>
+    <div class="tags"><span>ai</span><span>biotech</span><span>space</span><span>data centres</span><span>economics</span><span>games</span><span>whatever you're curious about</span></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="c-blue">come along</h2>
+    <p>
+      <a class="btn" href="https://www.meetup.com/dxb-creative-tech-club/">join on meetup</a>
+      <a class="btn alt" href="https://github.com/kingstut/dxb-creative-tech-club">workshop handouts</a>
+      <!-- when the luma calendar exists, add:
+      <a class="btn alt" href="https://luma.com/YOUR-CALENDAR">subscribe on luma</a>
+      -->
+      <!-- when the club email exists, add:
+      <a class="btn alt" href="mailto:CLUB-EMAIL">email us</a>
+      -->
+    </p>
+  </section>
+
+  <footer>dubai · since 2024</footer>
+
+</main>
+</body>
+</html>
